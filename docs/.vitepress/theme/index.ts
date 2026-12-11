@@ -2,8 +2,14 @@
  * Type-only imports erased during TypeScript compilation.
  */
 
-import type { VNode } from 'vue';
-import type { Theme } from 'vitepress';
+import type { VNode } from '@vue/runtime-core';
+import type { Awaitable, Theme } from 'vitepress';
+
+/**
+ * Styles
+ */
+
+import './style.css';
 
 /**
  * Imports
@@ -16,10 +22,12 @@ import VersionSwitcher from '@viteplus/versions/components/version-switcher.comp
 
 export default {
     extends: DefaultTheme,
-    Layout: (): VNode => h(DefaultTheme.Layout, null, {
-        'layout-top': () => h(VersionBanner)
-    }),
-    enhanceApp({ app }): void {
+    Layout: (): VNode => {
+        return h(DefaultTheme.Layout, null, {
+            'layout-top': () => h(VersionBanner)
+        });
+    },
+    enhanceApp({ app }): Awaitable<void> {
         app.component('VersionSwitcher', VersionSwitcher);
     }
 } satisfies Theme;
