@@ -48,14 +48,14 @@ yarn add -D @viteplus/versions-cli
 Run it from the folder that `vitepress build docs` runs from:
 
 ```bash
-npx viteplus-versions                   # the banner and the help
-npx viteplus-versions list              # every version with its label, role, and folder
-npx viteplus-versions archive v3.2.x    # freeze the sources as archive/v3.2.x
-npx viteplus-versions remove v1.0.x     # show what would go, add --yes to delete it
+npx @viteplus/versions-cli                 # the banner and the help
+npx @viteplus/versions-cli list            # every version with its label, role, and folder
+npx @viteplus/versions-cli archive v3.2.x  # freeze the sources as archive/v3.2.x
+npx @viteplus/versions-cli remove v1.0.x   # show what would go, add --yes to delete it
 ```
 
 ```text
-$ npx viteplus-versions list
+$ npx @viteplus/versions-cli list
 v3.2.x              current, latest  src
 v3.1.x                               archive/v3.1.x
 v1.x    v1.x (LTS)                   archive/v1.x
