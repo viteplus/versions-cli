@@ -20,15 +20,15 @@ npm install -D @viteplus/versions-cli
 
 The CLI needs Node.js 20 or later, and a site built with `@viteplus/versions` 3.0 or later.
 Run it from the folder that `vitepress build docs` runs from, or pass `--root`.
-Every run starts with the banner, and `npx viteplus-versions` alone, or with `--help`, prints the commands and options.
-`npx viteplus-versions archive --help` shows the options and an example of one command.
+Every run starts with the banner, and `npx @viteplus/versions-cli` alone, or with `--help`, prints the commands and options.
+`npx @viteplus/versions-cli archive --help` shows the options and an example of one command.
 
 ## `list`
 
 Lists every version, newest first, with its label, its role, and its folder:
 
 ```text
-$ npx viteplus-versions list
+$ npx @viteplus/versions-cli list
 v3.2.x              current, latest  src
 v3.1.x                               archive/v3.1.x
 v1.x    v1.x (LTS)                   archive/v1.x
@@ -42,7 +42,7 @@ The label shows only when it differs from the name.
 Freezes the sources of the current version as a new archived version:
 
 ```text
-$ npx viteplus-versions archive v3.2.x
+$ npx @viteplus/versions-cli archive v3.2.x
 Archived src as archive/v3.2.x (24 pages)
 
 Next steps:
@@ -68,7 +68,7 @@ and the report suggests pointing [`latest`](https://viteplus.github.io/versions/
 Deletes the folder of an archived version:
 
 ```text
-$ npx viteplus-versions remove v1.0.x
+$ npx @viteplus/versions-cli remove v1.0.x
 Would remove archive/v1.0.x (3 pages)
 Run again with --yes to remove it
 ```
